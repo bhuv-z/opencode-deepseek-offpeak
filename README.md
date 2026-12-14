@@ -13,7 +13,15 @@ Before each `subagent` tool call, the plugin checks the clock. If it is peak tim
 
 ## Install
 
-Add the plugin to `opencode.jsonc`, either in the project (`.opencode/opencode.jsonc`) or in your global config. OpenCode fetches it from GitHub itself:
+To install it for every project, let OpenCode add it to your global config:
+
+```
+opencode plugin add github:bhuv-z/opencode-deepseek-offpeak
+```
+
+`opencode plugin update` and `opencode plugin remove` manage it from then on.
+
+To install it for one project only, add it to that project's `.opencode/opencode.jsonc` instead. OpenCode fetches it from GitHub itself:
 
 ```jsonc
 {
