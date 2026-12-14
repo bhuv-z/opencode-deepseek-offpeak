@@ -1,0 +1,16 @@
+{
+  "name": "opencode-deepseek-offpeak",
+  "version": "0.1.0",
+  "description": "OpenCode plugin: swap DeepSeek subagent models to another provider during DeepSeek peak hours.",
+  "type": "module",
+  "exports": {
+    ".": "./server.js"
+  },
+  "files": ["server.js", "src"],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
