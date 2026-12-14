@@ -13,23 +13,31 @@ Before each `subagent` tool call, the plugin checks the clock. If it is peak tim
 
 ## Install
 
-The plugin is not published to npm. It is plain ESM JavaScript with no dependencies and no build step.
+Add the plugin to `opencode.jsonc`, either in the project (`.opencode/opencode.jsonc`) or in your global config. OpenCode fetches it from GitHub itself:
 
-```
-git clone https://github.com/bhuv-z/opencode-deepseek-offpeak.git
+```jsonc
+{
+  "plugins": ["github:bhuv-z/opencode-deepseek-offpeak"]
+}
 ```
 
-Add the plugin to `opencode.jsonc`, either in the project (`.opencode/opencode.jsonc`) or in your global config:
+Then run `opencode reload`. To pass options, use the object form:
 
 ```jsonc
 {
   "plugins": [
-    { "package": "/absolute/path/to/opencode-deepseek-offpeak", "options": {} }
+    { "package": "github:bhuv-z/opencode-deepseek-offpeak", "options": {} }
   ]
 }
 ```
 
-Then run `opencode reload`.
+The plugin is plain ESM JavaScript with no dependencies and no build step. It is not published to npm. Installing it into your project with `npm i github:...` does not work: OpenCode does not load plugins from the project's `node_modules`. OpenCode may also keep using the copy it first fetched after new commits are pushed.
+
+To run a local copy instead, clone the repo and give its absolute path as `package`:
+
+```
+git clone https://github.com/bhuv-z/opencode-deepseek-offpeak.git
+```
 
 ## Configure
 
@@ -57,7 +65,7 @@ These use provider IDs (`openai`, `claude-agent`) from the author's setup. Set `
 {
   "plugins": [
     {
-      "package": "/absolute/path/to/opencode-deepseek-offpeak",
+      "package": "github:bhuv-z/opencode-deepseek-offpeak",
       "options": {
         "counterparts": {
           "deepseek-v4-pro": ["anthropic/<model>"],
